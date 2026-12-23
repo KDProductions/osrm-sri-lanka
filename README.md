@@ -1,6 +1,6 @@
 # OSRM route files for Sri Lanka
 
-Ready-made [OSRM](https://project-osrm.org) route files for driving in Sri Lanka, built once a month from the [Geofabrik extract](https://download.geofabrik.de/asia/sri-lanka.html) of OpenStreetMap.
+Ready-made [OSRM](https://project-osrm.org) route files for driving in Sri Lanka, built twice a month from the [Geofabrik extract](https://download.geofabrik.de/asia/sri-lanka.html) of OpenStreetMap.
 
 The newest build is always in the [latest release](../../releases/latest): `sri-lanka.tar.xz` and its `sha256`. Unpacked it is about 390 MB.
 
@@ -14,12 +14,12 @@ Use OSRM 26.10.0, the version the files are built with. Memory-mapped (`--mmap=1
 
 ## How it is built
 
-`.github/workflows/build-map.yml` runs `build.sh` on the 3rd of each month, or by hand from the Actions tab:
+`.github/workflows/build-map.yml` runs `build.sh` on the 1st and 15th of each month, or by hand from the Actions tab:
 
 1. Download the extract and check its md5.
 2. Build the route files with OSRM's car profile, set to drive on the left.
 3. Ask for six known routes. If one looks wrong, nothing is published.
-4. Publish the files as a release and keep the newest four.
+4. Publish the files as a release and keep the newest four, plus `map-2026-12-22`, which `install/osrm.sh` downloads.
 
 ## Licence
 

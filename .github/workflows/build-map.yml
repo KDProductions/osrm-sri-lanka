@@ -1,10 +1,11 @@
 name: Build map
 
 # Downloads the Sri Lanka extract, builds OSRM route files, tests a few routes
-# and publishes them as a release. Old releases are kept (the newest four).
+# and publishes them as a release. Keeps the newest four releases
+# and map-2026-12-22, which install/osrm.sh downloads.
 on:
   schedule:
-    - cron: "30 19 3 * *"      # monthly, on the 3rd, 19:30 UTC
+    - cron: "30 2 1,15 * *"    # twice a month, on the 1st and 15th, 02:30 UTC
   workflow_dispatch:
 
 permissions:
@@ -31,9 +32,9 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then echo "$tag is already published"; exit 0; fi
           gh release create "$tag" out/sri-lanka.tar.xz out/sri-lanka.tar.xz.sha256 \
             --latest --title "Sri Lanka map, $(cat out/date)" --notes-file out/notes.md
-      - name: Keep the newest four releases
+      - name: Keep the newest four releases and the one the install script uses
         run: |
-          gh release list --limit 50 --json tagName --jq '.[].tagName' | grep '^map-' | sort -r | tail -n +5 |
+          gh release list --limit 50 --json tagName --jq '.[].tagName' | grep '^map-' | grep -vx 'map-2026-12-22' | sort -r | tail -n +5 |
             while read -r t; do gh release delete "$t" --yes --cleanup-tag; done
       - name: Keep the schedule alive
         # GitHub switches a schedule off after 60 days without a commit.
